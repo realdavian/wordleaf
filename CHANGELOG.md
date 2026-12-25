@@ -1,9 +1,5 @@
 # Changelog
 
-## Not released yet
-
-- The download of the local model has a plain progress bar beside its name.
-
 ## 1.0.0
 
 The first public version, for Macs with Apple silicon and macOS 14 or later.
