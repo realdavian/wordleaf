@@ -87,11 +87,6 @@ export function useLocalModel() {
   return useQuery({ queryKey: ["localModel"], queryFn: core.localModel });
 }
 
-export function useGlossary(into: string) {
-  const core = useCore();
-  return useQuery({ queryKey: ["glossary", into], queryFn: () => core.glossary(into) });
-}
-
 /** Something that changes what the engine holds. Everything that was asked is asked again afterwards. */
 export function useChange<Given, Answer>(change: (given: Given) => Promise<Answer>) {
   const queries = useQueryClient();

@@ -74,7 +74,6 @@ export class StandInCore implements ICore {
   download: ModelDownload | null = null;
   /** What does not work with a service while it is being set up. */
   trouble: string | null = null;
-  glossaries = new Map<string, string>();
   kept: Settings = {
     hiddenWarnings: [],
     lastInto: "zh",
@@ -341,11 +340,6 @@ export class StandInCore implements ICore {
   removeOwnService = (id: string) => {
     this.own = this.own.filter((service) => service.id !== id);
     return this.note(`remove ${id}`);
-  };
-  glossary = (into: string) => Promise.resolve(this.glossaries.get(into) ?? "");
-  saveGlossary = (into: string, text: string) => {
-    this.glossaries.set(into, text);
-    return this.note(`glossary ${into}`);
   };
   settings = () => Promise.resolve({ ...this.kept });
   switchWarning = (warning: Warning, on: boolean) => {

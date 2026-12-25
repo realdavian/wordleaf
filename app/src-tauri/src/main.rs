@@ -85,8 +85,6 @@ fn main() {
             commands::check_own_service,
             commands::save_own_service,
             commands::remove_own_service,
-            commands::glossary,
-            commands::save_glossary,
             commands::settings,
             commands::switch_warning,
             commands::save_appearance,

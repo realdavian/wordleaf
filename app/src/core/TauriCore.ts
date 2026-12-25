@@ -94,8 +94,6 @@ export class TauriCore implements ICore {
   checkOwnService: ICore["checkOwnService"] = (entry) => ask("check_own_service", { entry });
   saveOwnService: ICore["saveOwnService"] = (entry) => ask("save_own_service", { entry });
   removeOwnService: ICore["removeOwnService"] = (id) => ask("remove_own_service", { id });
-  glossary: ICore["glossary"] = (into) => ask("glossary", { into });
-  saveGlossary: ICore["saveGlossary"] = (into, text) => ask("save_glossary", { into, text });
   settings: ICore["settings"] = () => ask("settings");
   saveAppearance: ICore["saveAppearance"] = (appearance) => ask("save_appearance", { appearance });
   saveTextRecogniser: ICore["saveTextRecogniser"] = (id) => ask("save_text_recogniser", { id });

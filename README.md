@@ -23,7 +23,6 @@
 - **Reads scans,** right on your Mac.
 - **Side by side.** Read the original and the translation next to each other, page by page.
 - **Picks up where it stopped,** even after a crash.
-- **Your own terms.** Decide how names and technical words are translated.
 - **Right-click a file in Finder** to translate it.
 - **No account, no tracking.**
 

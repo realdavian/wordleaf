@@ -17,7 +17,6 @@ The first public version, for Macs with Apple silicon and macOS 14 or later.
 - Shows the first page of a document before you start, every page as it fills in, and the result beside the original.
 - Lists the texts that kept their original or are worth checking, with the reason.
 - Pauses, resumes, and goes on with another model, also after a crash or a forced quit.
-- Uses your own words for terms, for each language.
 - Translates from Finder's right-click menu, keeps the Mac awake while it works, and tells you when everything has ended.
 
 **What to know**

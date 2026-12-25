@@ -98,9 +98,6 @@ export interface ICore {
   checkOwnService: (entry: OwnServiceEntry) => Promise<string | null>;
   saveOwnService: (entry: OwnServiceEntry) => Promise<string>;
   removeOwnService: (id: string) => Promise<void>;
-  /** The user's own words for terms, one in each line. */
-  glossary: (into: string) => Promise<string>;
-  saveGlossary: (into: string, text: string) => Promise<void>;
   settings: () => Promise<Settings>;
   /** Light, dark or as the system is, for the whole app at once. */
   saveAppearance: (appearance: Appearance) => Promise<void>;

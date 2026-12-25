@@ -10,7 +10,6 @@ import { Group } from "./Row";
 import { ScanReading } from "./ScanReading";
 import styles from "./SettingsPage.module.css";
 import { Warnings } from "./Warnings";
-import { Words } from "./Words";
 
 /** Every setting works at once and is saved by itself, but for a model of the user's own, whose parts belong together. */
 export function SettingsPage() {
@@ -34,7 +33,6 @@ function All() {
         <FinderAction />
       </Group>
       <Models />
-      <Words />
       <Warnings />
       <Group title="About">
         <Licences />

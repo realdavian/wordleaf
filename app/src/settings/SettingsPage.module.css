@@ -62,20 +62,13 @@
   color: var(--ink);
 }
 
-.field input,
-.words {
+.field input {
   width: 100%;
   padding: 8px 10px;
   border: 1px solid var(--line-strong);
   border-radius: 6px;
   background: var(--background);
   user-select: text;
-}
-
-.words {
-  min-height: 130px;
-  resize: vertical;
-  font: 400 12.5px/1.6 var(--mono);
 }
 
 .buttons {
@@ -89,8 +82,7 @@
   margin-right: 12px;
 }
 
-.field input::placeholder,
-.words::placeholder {
+.field input::placeholder {
   color: var(--ink-faint);
   opacity: 0.75;
 }

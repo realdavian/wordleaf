@@ -216,9 +216,7 @@ pub(crate) fn open_licences(app: AppHandle) -> Answer<()> {
     let resources = app.path().resource_dir();
     let file = resources.map(|folder| folder.join("helpers").join("licences.txt"));
     let file = file.map_err(|_| "Parts of the app are missing. Install it again.")?;
-    let opened = app
-        .opener()
-        .open_path(file.to_string_lossy(), None::<&str>);
+    let opened = app.opener().open_path(file.to_string_lossy(), None::<&str>);
     opened.map_err(|_| "No app on this computer opens this file.".into())
 }
 
@@ -264,16 +262,6 @@ pub(crate) fn save_own_service(
 #[tauri::command(async)]
 pub(crate) fn remove_own_service(engine: State<'_, Engine>, id: String) -> Answer<()> {
     said(engine.library()?.remove_own_service(&id))
-}
-
-#[tauri::command(async)]
-pub(crate) fn glossary(engine: State<'_, Engine>, into: String) -> Answer<String> {
-    Ok(engine.library()?.glossary(&into))
-}
-
-#[tauri::command(async)]
-pub(crate) fn save_glossary(engine: State<'_, Engine>, into: String, text: String) -> Answer<()> {
-    said(engine.library()?.save_glossary(&into, &text))
 }
 
 #[tauri::command(async)]

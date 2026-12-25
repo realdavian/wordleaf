@@ -13,45 +13,6 @@ async function openSettings(prepare?: Parameters<typeof openWindow>[0]) {
   return window;
 }
 
-test("words are saved for one language when the user leaves the field", async () => {
-  const { core, user } = await openSettings();
-  await user.selectOptions(
-    await screen.findByRole("combobox", { name: "Terms for translations into" }),
-    "de",
-  );
-  await user.type(await screen.findByLabelText("Your words for German"), "hose = Schlauch");
-  expect(core.glossaries.get("de")).toBeUndefined();
-  await user.tab();
-
-  await waitFor(() => expect(toasts()).toHaveTextContent("Your words for German are saved."));
-  expect(core.glossaries.get("de")).toBe("hose = Schlauch");
-  expect(core.calls).toEqual(["glossary de"]);
-});
-
-test("words are saved in a pause too, and leaving a field unchanged tells nothing", async () => {
-  const { core, user } = await openSettings();
-  await user.type(await screen.findByLabelText("Your words for Chinese"), "pump");
-  await waitFor(() => expect(core.glossaries.get("zh")).toBe("pump"), { timeout: 2000 });
-  expect(toasts()).toBeEmptyDOMElement();
-  await user.tab();
-  await waitFor(() => expect(toasts()).toHaveTextContent("Your words for Chinese are saved."));
-
-  core.calls = [];
-  await user.click(screen.getByLabelText("Your words for Chinese"));
-  await user.tab();
-  expect(core.calls).toEqual([]);
-});
-
-test("words that could not be saved stay in the field", async () => {
-  const { user } = await openSettings((core) => {
-    core.saveGlossary = () => Promise.reject(new Error("The disk is full."));
-  });
-  await user.type(await screen.findByLabelText("Your words for Chinese"), "pump");
-  await user.tab();
-  expect(await screen.findByText("The disk is full.")).toBeVisible();
-  expect(screen.getByLabelText("Your words for Chinese")).toHaveValue("pump");
-});
-
 test("each warning is switched by itself", async () => {
   const { core, user } = await openSettings((core) => core.switchWarning("anotherModel", false));
   const another = await screen.findByRole("switch", { name: /another model/ });
@@ -62,6 +23,15 @@ test("each warning is switched by itself", async () => {
   await waitFor(() => expect(another).toBeChecked());
   await user.click(screen.getByRole("switch", { name: /unfinished/ }));
   await waitFor(() => expect(core.kept.hiddenWarnings).toEqual(["removeUnfinished"]));
+});
+
+test("a setting that could not be saved says why and stays as it was", async () => {
+  const { user } = await openSettings((core) => {
+    core.saveAppearance = () => Promise.reject(new Error("The disk is full."));
+  });
+  await user.click(await screen.findByRole("radio", { name: "Dark" }));
+  expect(await screen.findByText("The disk is full.")).toBeVisible();
+  expect(screen.getByRole("radio", { name: "System" })).toBeChecked();
 });
 
 test("the app follows the system's look until the user chooses another", async () => {
