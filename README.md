@@ -1,56 +1,63 @@
-<img src="app/src-tauri/icons/128x128@2x.png" width="128" alt="">
+<div align="center">
+  <img src="app/src-tauri/icons/128x128@2x.png" width="128" alt="">
+  <h1>Wordleaf</h1>
+  <p><strong>Translate whole documents and keep their layout, privately on your own Mac.</strong></p>
+  <p>PDF · scanned PDF · Word · PowerPoint · Markdown</p>
+  <p>
+    <a href="https://github.com/realdavian/wordleaf/releases/latest"><img src="https://img.shields.io/badge/download-latest-5b7f5e?style=flat-square" alt="Download the latest version"></a>
+    <img src="https://img.shields.io/badge/macOS_14+-Apple_silicon-555?style=flat-square" alt="macOS 14 or later, Apple silicon">
+    <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache_2.0_+_Commons_Clause-555?style=flat-square" alt="Licence: Apache 2.0 with the Commons Clause"></a>
+  </p>
+</div>
 
-# Wordleaf
+![A page of a paper and its Chinese translation side by side in Wordleaf](.github/pictures/side-by-side.png)
 
-Translates documents and keeps their layout. The file that comes out is of the same type as the one that went in: PDF,
-scanned PDF, Word, PowerPoint or Markdown.
+<p align="center"><sub>A page of <a href="https://aclanthology.org/N19-1423/">BERT</a> (Devlin, Chang, Lee and Toutanova, 2019, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), translated into Chinese by the local model.</sub></p>
 
-![Page 3 of the BERT paper and its Chinese translation side by side in Wordleaf: figure, headings, columns, links and formulas are where they were](.github/pictures/side-by-side.png)
+## Features
 
-*The paper "[BERT](https://aclanthology.org/N19-1423/)" by Devlin, Chang, Lee and Toutanova (2019, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), translated
-into Chinese on a MacBook Air by the local model. 254 of its 260 texts were translated; the app lists the other six.*
-
-- **On your own Mac.** A small local model translates fast, and the text never leaves the computer.
-- **Or with a model of your own,** for the best quality: any service with the common OpenAI format, with your own key. The
-  text of a document goes there only when you choose that model for it.
-- **Nothing is lost.** Every finished paragraph is saved at once. After a crash or a forced quit it goes on where it was.
-- **It tells you what it could not do.** Texts that kept their original, or that are worth checking, are listed with
-  their page and the reason.
-- **No account, no tracking.** The app uses the network only to fetch the local model and to ask the services you add.
-
-## Which computers
-
-| | |
-|---|---|
-| **Mac** | Apple silicon, macOS 14 or later |
-| **Windows, Linux** | In progress. The engine is written for them too, but the app has not been tested there, so there is nothing to download yet |
+- **The layout stays.** Columns, tables, figures, formulas and links keep their place, and the file keeps its type.
+- **Private.** A local model translates between 38 languages, and your documents stay on your Mac.
+- **Or bring your own model.** Add a key for OpenAI, Anthropic, Gemini, DeepSeek or one of 18 more providers, or use Ollama or
+  LM Studio. Text goes there only for the documents you choose.
+- **Reads scans,** right on your Mac.
+- **Side by side.** Read the original and the translation next to each other, page by page.
+- **Picks up where it stopped,** even after a crash.
+- **Your own terms.** Decide how names and technical words are translated.
+- **Right-click a file in Finder** to translate it.
+- **No account, no tracking.**
 
 ## Install
 
-1. Open the disk image from the [releases](https://github.com/realdavian/wordleaf/releases) and drag Wordleaf onto Applications.
-2. Open it. The app has no signature from Apple, so macOS stops it the first time. Choose **System Settings, Privacy &
-   Security, Open Anyway**.
-3. Wordleaf offers to fetch its local model (1.5 GB). You can also add a service with your own key in Settings, or use both.
+1. Download the disk image from the [latest release](https://github.com/realdavian/wordleaf/releases/latest) and drag Wordleaf
+   to Applications.
+2. Open it and let it fetch the local model (1.5 GB), or add your own model in Settings.
+3. Drop a document on the window.
 
-What each version brings is in the [changelog](CHANGELOG.md).
+> [!NOTE]
+> Wordleaf is not notarised by Apple, so macOS stops it the first time. Allow it once in **System Settings → Privacy &
+> Security → Open Anyway**.
 
-## Build it yourself
+Windows and Linux versions are in progress.
 
-| Folder | What it holds |
+## Build from source
+
+| Folder | What it is |
 |---|---|
-| [`app`](app/README.md) | The app and its window (Tauri, React). **How to build the app is described there** |
-| [`engine`](engine/README.md) | Everything that happens to a document (Rust), and command-line tools to try it |
-| [`mac-programs`](mac-programs/README.md) | The program that runs the local model on a Mac, and the one that asks the Mac's own text recognition (Swift, MLX) |
+| [`app`](app/README.md) | The app and its window: Tauri, React. **Start here** |
+| [`engine`](engine/README.md) | Reads, translates and writes documents: Rust |
+| [`mac-programs`](mac-programs/README.md) | The local model and text recognition on a Mac: Swift, MLX |
 
-Would you like to change something? See [CONTRIBUTING](CONTRIBUTING.md).
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING](CONTRIBUTING.md).
+
+## Acknowledgements
+
+Wordleaf stands on [Tauri](https://github.com/tauri-apps/tauri), [MLX](https://github.com/ml-explore/mlx-swift),
+[PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR), [PDF.js](https://github.com/mozilla/pdf.js) and Tencent's
+[Hy-MT3](https://huggingface.co/realDavian/Hy-MT3-1.8B-mlx-6bit) translation model.
 
 ## Licence
 
-You may use Wordleaf for anything, also at work, and you may change it and pass it on, free of charge. **You may not sell
-it**, nor a product or service that is in substance Wordleaf. In the words of the law it is the Apache License 2.0 with the
-Commons Clause: see [LICENSE](LICENSE). Because of that condition it is "source available" and not "open source" in the
-strict sense.
-
-The documents you translate are yours. The licence says nothing about them.
-
-What Wordleaf is made with keeps its own licences. The app shows all of them under Settings, Licences.
+[Apache License 2.0 with the Commons Clause](LICENSE)

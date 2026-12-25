@@ -33,5 +33,5 @@ For more than a small fix, open an issue first, so that nobody works in vain. Th
 
 ## Licence of what you add
 
-What you contribute is under the [licence](LICENSE) of Wordleaf: the Apache License 2.0 with the Commons Clause. Add only what
-you have written yourself, or what may be used under it, and say where it comes from.
+What you contribute is under the [licence](LICENSE) of Wordleaf. Add only what you have written yourself, or what may be used
+under it, and say where it comes from.
