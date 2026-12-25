@@ -1,8 +1,10 @@
 import { useCore } from "../core/CoreContext";
 import { useSettings } from "../core/queries";
+import { InfoTip } from "../shared/InfoTip";
 import { Select } from "../shared/Select";
 import { useToldChange } from "../shared/useToldChange";
 import { Row } from "./Row";
+import { ScanReaders } from "./ScanReaders";
 import styles from "./SettingsPage.module.css";
 
 const NAME = "Read scans with";
@@ -16,6 +18,11 @@ export function ScanReading() {
   return (
     <Row
       name={NAME}
+      info={
+        <InfoTip label="How Apple Vision and PaddleOCR differ">
+          <ScanReaders />
+        </InfoTip>
+      }
       control={
         <div className={styles.menu}>
           <Select

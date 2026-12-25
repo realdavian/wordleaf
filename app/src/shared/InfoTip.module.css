@@ -1,0 +1,40 @@
+.place {
+  position: relative;
+  display: flex;
+}
+
+.sign {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink-faint);
+}
+
+.sign:hover,
+.sign[aria-describedby] {
+  color: var(--ink);
+}
+
+/* Its upper edge reaches the sign, so that the pointer can move onto it. */
+.reach {
+  position: absolute;
+  z-index: 10;
+  top: 100%;
+  left: -12px;
+  padding-top: 6px;
+}
+
+.tip {
+  width: max-content;
+  max-width: 520px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--raised);
+  box-shadow: 0 8px 24px var(--shadow);
+  font-size: 12.5px;
+}

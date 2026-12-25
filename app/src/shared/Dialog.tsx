@@ -6,12 +6,14 @@ type Props = {
   title: string;
   children: ReactNode;
   onClose: () => void;
+  /** Not when it answers something that the user has just done. */
+  canBeHidden?: boolean;
   /** Gets whether the user wants never to see this again. */
   buttons: (hidden: boolean) => ReactNode;
 };
 
-/** A question with a decision to make. It can always be told not to come again. */
-export function Dialog({ title, children, onClose, buttons }: Props) {
+/** A question with a decision to make. One that comes by itself can always be told not to come again. */
+export function Dialog({ title, children, onClose, canBeHidden = true, buttons }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const [hidden, setHidden] = useState(false);
@@ -36,14 +38,16 @@ export function Dialog({ title, children, onClose, buttons }: Props) {
       </h2>
       <div className={styles.content}>
         {children}
-        <label className={styles.hide}>
-          <input
-            type="checkbox"
-            checked={hidden}
-            onChange={(event) => setHidden(event.target.checked)}
-          />
-          Don’t show this again
-        </label>
+        {canBeHidden && (
+          <label className={styles.hide}>
+            <input
+              type="checkbox"
+              checked={hidden}
+              onChange={(event) => setHidden(event.target.checked)}
+            />
+            Don’t show this again
+          </label>
+        )}
       </div>
       <div className={styles.buttons}>{buttons(hidden)}</div>
     </dialog>

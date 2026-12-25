@@ -17,6 +17,8 @@ type Props = {
   name: string;
   /** What tells it from others, such as where a model is. */
   about?: string;
+  /** What a user may want to know before choosing, behind a sign beside the name. */
+  info?: ReactNode;
   /** What it is set with, at the end of the row. */
   control?: ReactNode;
   /** What belongs to it and needs the whole width. */
@@ -24,12 +26,15 @@ type Props = {
 };
 
 /** One setting: what it is, and what it is set with. */
-export function Row({ name, about, control, children }: Props) {
+export function Row({ name, about, info, control, children }: Props) {
   return (
     <div className={styles.row} role="group" aria-label={name}>
       <div className={styles.head}>
         <div className={styles.words}>
-          <h3>{name}</h3>
+          <div className={styles.name}>
+            <h3>{name}</h3>
+            {info}
+          </div>
           {about && <p className={styles.about}>{about}</p>}
         </div>
         {control}

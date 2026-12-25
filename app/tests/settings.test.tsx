@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import { expect, test } from "vitest";
 
 import { EXAMPLE, FLASH, openWindow } from "./window";
@@ -165,18 +165,61 @@ test("notifications are switched on with the system's yes, and off again", async
   expect(core.calls).toEqual(["notifications on", "notifications off"]);
 });
 
-test("after the system's no, the settings lead to where it is changed", async () => {
+test("the system's own question is not followed by another one", async () => {
   const { core, user } = await openSettings((core) => {
     core.allowsNotifications = false;
   });
-  const row = await setting("Notify when a translation is done");
-  await user.click(row.getByRole("switch"));
+  const notifications = (await setting("Notify when a translation is done")).getByRole("switch");
+  await user.click(notifications);
+  expect(core.calls).toEqual(["notifications on"]);
+  expect(notifications).not.toBeChecked();
+  expect(screen.queryByRole("dialog")).toBeNull();
+});
 
-  expect(await row.findByText(/blocks notifications/)).toBeVisible();
-  expect(row.getByRole("switch")).not.toBeChecked();
-  await user.click(row.getByRole("button", { name: "Open System Settings" }));
+test("where the system blocks notifications, switching them on leads to where it is changed", async () => {
+  const { core, user } = await openSettings((core) => {
+    core.areNotificationsAllowed = false;
+  });
+  const row = await setting("Notify when a translation is done");
+  const notifications = row.getByRole("switch");
+  // Nothing is said about it before the user wants them.
+  expect(row.queryByText(/System Settings/)).toBeNull();
+
+  await user.click(notifications);
+  const question = () => within(screen.getByRole("dialog", { name: /Allow notifications/ }));
+  expect(question().queryByRole("checkbox")).toBeNull();
+  await user.click(question().getByRole("button", { name: "Cancel" }));
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(notifications).not.toBeChecked();
+  expect(core.calls).toEqual([]);
+
+  await user.click(notifications);
+  await user.click(question().getByRole("button", { name: "Open System Settings" }));
+  expect(screen.queryByRole("dialog")).toBeNull();
   expect(core.calls).toEqual(["notifications on", "notification settings"]);
+  expect(notifications).not.toBeChecked();
+
+  // The user allows them there, and comes back.
+  core.areNotificationsAllowed = true;
+  await waitFor(() => expect(notifications).toBeChecked(), { timeout: 4000 });
   expect(toasts()).toBeEmptyDOMElement();
+});
+
+test("how the two readers of scans differ shows on hover and with the keyboard", async () => {
+  const { user } = await openSettings();
+  const row = await setting("Read scans with");
+  const sign = row.getByRole("button", { name: "How Apple Vision and PaddleOCR differ" });
+  expect(row.queryByRole("tooltip")).toBeNull();
+
+  await user.hover(sign);
+  expect(row.getByRole("tooltip")).toHaveTextContent("Greek and Hindi");
+  await user.unhover(sign);
+  expect(row.queryByRole("tooltip")).toBeNull();
+
+  act(() => sign.focus());
+  expect(sign).toHaveAccessibleDescription(/1 second a page/);
+  await user.keyboard("{Escape}");
+  expect(row.queryByRole("tooltip")).toBeNull();
 });
 
 test("settings that cannot be read are said to be so, instead of an empty page", async () => {

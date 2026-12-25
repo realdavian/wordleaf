@@ -38,6 +38,12 @@
   min-width: 0;
 }
 
+.name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .words h3 {
   overflow: hidden;
   text-overflow: ellipsis;
