@@ -1,0 +1,29 @@
+[package]
+name = "translate-file"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+clap.workspace = true
+document-model.workspace = true
+document-steps.workspace = true
+file-formats.workspace = true
+flows.workspace = true
+jobs.workspace = true
+sha2.workspace = true
+stand-in-translators.workspace = true
+network-access.workspace = true
+storage.workspace = true
+page-pictures.workspace = true
+translation.workspace = true
+translation-library.workspace = true
+tokio = { workspace = true, features = ["process", "rt", "time"] }
+
+[dev-dependencies]
+tempfile.workspace = true
+zip.workspace = true
+
+[lints]
+workspace = true

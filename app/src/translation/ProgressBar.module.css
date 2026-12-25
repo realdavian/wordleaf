@@ -1,0 +1,25 @@
+.bar {
+  font: 400 13px/1.4 var(--mono);
+  letter-spacing: 0.5px;
+  color: var(--ink-faint);
+}
+
+.done {
+  color: var(--accent);
+}
+
+.worthChecking {
+  color: var(--warning);
+}
+
+.keptOriginal {
+  color: var(--original);
+}
+
+.working {
+  color: var(--ink-soft);
+}
+
+.waiting {
+  color: var(--line-strong);
+}

@@ -1,0 +1,6 @@
+ripgrep-16.0.0-README.md: README.md of ripgrep 16.0.0 by Andrew Gallant, unchanged, from
+https://github.com/BurntSushi/ripgrep. Dual-licensed under MIT or the Unlicense.
+
+made-up-scan.pdf: made for these tests. Page 1 is a picture of a page, page 2 is one of a page that lay crooked, with words that
+an earlier text recognition got wrong hidden behind it, and page 3 has real text. "made-up-scan page 1.json" and
+"made-up-scan page 2.json" are what the Mac's text recognition (mac-programs/Sources/recognise-text) finds on the first two.

@@ -1,0 +1,45 @@
+.dialog {
+  width: 440px;
+  max-width: calc(100vw - 48px);
+  padding: 22px 24px 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 18px 50px var(--shadow);
+}
+
+.dialog::backdrop {
+  background: rgb(30 28 22 / 0.28);
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 10px 0 18px;
+}
+
+.hide {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hide input {
+  margin: 0;
+  width: 15px;
+  height: 15px;
+  accent-color: var(--accent);
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

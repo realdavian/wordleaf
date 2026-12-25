@@ -1,0 +1,61 @@
+/* Warm paper, dark ink and one sage green. */
+:root {
+  color-scheme: light dark;
+  --background: #f5f3ed;
+  --surface: #fbfaf6;
+  --raised: #ffffff;
+  --selected: #ece8dd;
+  --ink: #2b2a26;
+  --ink-soft: #5e5b52;
+  --ink-faint: #6c685e;
+  --line: #e1ddd2;
+  --line-strong: #b8b2a4;
+  --accent: #4d6b4f;
+  --accent-soft: #e5ebe1;
+  --on-accent: #f7f6f1;
+  --warning: #8a5a00;
+  --warning-soft: #f6ead0;
+  --original: #3d6488;
+  --danger: #9b3b2c;
+  --paper: #ffffff;
+  --paper-edge: #e1ddd2;
+  --text-waiting: #e6e2d7;
+  --text-working: #a9c0a8;
+  --text-done: #3e3c36;
+  --text-check: #c58a1c;
+  --text-original: #4d7fae;
+  --letter: #dcd6c6;
+  --dither: #c5d1bc;
+  --shadow: rgb(40 35 20 / 0.08);
+  --plain: -apple-system, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --pixel: "Silkscreen", var(--mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #1c1b18;
+    --surface: #24231f;
+    --raised: #2a2924;
+    --selected: #3d3b34;
+    --ink: #eeebe2;
+    --ink-soft: #b5b0a3;
+    --ink-faint: #99948a;
+    --line: #35332d;
+    --line-strong: #55524a;
+    --accent: #a3c2a4;
+    --accent-soft: #28322a;
+    --on-accent: #16201a;
+    --warning: #e1b062;
+    --warning-soft: #3a3020;
+    --original: #94b9dc;
+    --danger: #e79a8a;
+    --paper: #eeece5;
+    --paper-edge: #35332d;
+    --text-waiting: #d9d5ca;
+    --text-working: #93b094;
+    --letter: #302e28;
+    --dither: #2f3b31;
+    --shadow: rgb(0 0 0 / 0.3);
+  }
+}

@@ -1,0 +1,132 @@
+/* How a document looks in its pane. It is paper, so it stays light when the window is dark. */
+.column {
+  color-scheme: light;
+  display: flex;
+  flex-direction: column;
+  align-items: safe center;
+  gap: 16px;
+  padding: 20px;
+  color: #1c1b18;
+}
+
+/* Nothing but the first page or slide, without a margin around it. */
+.column.only-first {
+  align-items: flex-start;
+  padding: 0;
+}
+
+.only-first > .sheet + .sheet,
+.only-first > .pages > section + section {
+  display: none;
+}
+
+.sheet {
+  flex: none;
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgb(40 35 20 / 0.22);
+}
+
+/* A text box on a slide that does not break its lines grows with them. What draws the slides cuts them off instead. */
+.sheet div[style*="white-space: nowrap"] {
+  overflow: visible !important;
+}
+
+.sheet[data-failed]::after {
+  content: "This page cannot be shown here.";
+  position: absolute;
+  inset: 45% 0 auto;
+  text-align: center;
+  font:
+    14px/1.4 -apple-system,
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  color: #6c685e;
+}
+
+.sheet > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pages {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.pages > section {
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgb(40 35 20 / 0.22);
+}
+
+.text {
+  flex: none;
+  box-sizing: border-box;
+  padding: 2.6em 3em;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgb(40 35 20 / 0.22);
+  font:
+    15px/1.6 -apple-system,
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  overflow-wrap: break-word;
+}
+
+.text h1,
+.text h2,
+.text h3,
+.text h4,
+.text h5,
+.text h6 {
+  margin: 1.4em 0 0.5em;
+  line-height: 1.3;
+}
+
+.text > :first-child {
+  margin-top: 0;
+}
+
+.text pre {
+  overflow-x: auto;
+  padding: 0.8em 1em;
+  background: #f4f2ec;
+  font-size: 0.88em;
+}
+
+.text code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+
+.text blockquote {
+  margin: 1em 0;
+  padding-left: 1em;
+  border-left: 3px solid #d9d5ca;
+  color: #55524a;
+}
+
+.text a {
+  color: #3d6488;
+  text-decoration: underline;
+}
+
+.text table {
+  border-collapse: collapse;
+}
+
+.text th,
+.text td {
+  padding: 0.35em 0.7em;
+  border: 1px solid #d9d5ca;
+  text-align: left;
+}
+
+.text .aside {
+  color: #6c685e;
+}

@@ -1,0 +1,12 @@
+.pane {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  user-select: text;
+  background: var(--selected);
+}
+
+.pane + .pane {
+  border-left: 1px solid var(--line-strong);
+}

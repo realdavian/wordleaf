@@ -1,0 +1,36 @@
+{
+  "connections" : [
+    {
+      "from" : "read",
+      "to" : "translate"
+    }
+  ],
+  "formatVersion" : 1,
+  "name" : "Translate",
+  "steps" : [
+    {
+      "id" : "read",
+      "settings" : {
+
+      },
+      "type" : "read pages"
+    },
+    {
+      "id" : "translate",
+      "settings" : {
+        "atOnce" : 8,
+        "keepTerms" : true,
+        "model" : "small",
+        "pages" : [
+          1,
+          2
+        ],
+        "share" : 0.25,
+        "terms" : {
+          "a" : "b"
+        }
+      },
+      "type" : "translate"
+    }
+  ]
+}

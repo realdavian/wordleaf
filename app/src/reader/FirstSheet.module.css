@@ -1,0 +1,22 @@
+.sheet {
+  display: block;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--paper-edge);
+  box-shadow: 0 1px 2px var(--shadow);
+  animation: appear 0.25s ease-out;
+}
+
+/* No higher than a page, however long a text without pages is. */
+.drawn {
+  max-height: 325px;
+  overflow: hidden;
+  user-select: none;
+  pointer-events: none;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

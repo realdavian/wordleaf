@@ -1,0 +1,21 @@
+[package]
+name = "storage"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[features]
+# What only tests may use: see `JobStorage::stop_waiting_for_the_disk`.
+test-support = []
+
+[dependencies]
+rusqlite.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

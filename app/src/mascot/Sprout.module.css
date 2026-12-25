@@ -1,0 +1,97 @@
+/* One class for each colour, by the letter it has in the drawings. */
+.sprout {
+  display: block;
+  width: 336px;
+  height: 212px;
+
+  /* The sprout, its leaves, and the two books it sits on. */
+  --body: #7f9f7d;
+  --edge: #4d6b4f;
+  --shine: #a9c4a4;
+  --leaf: #9dbb6d;
+  --leaf-shade: #6d8d45;
+  --leaf-edge: #4d6b2f;
+  --cheek: #d9a08f;
+  --frame: #2b2a26;
+  --page: #fbfaf6;
+  --page-line: #b8b2a4;
+  --glass: #ffffff;
+  --brown: #b5653f;
+  --brown-edge: #8c4a2c;
+  --blue: #3d6488;
+  --blue-edge: #2c4a66;
+  --yellow: #c58a1c;
+}
+
+@media (prefers-color-scheme: dark) {
+  .sprout {
+    --edge: #5c7f5e;
+    --page: #eeece5;
+    --page-line: #aba594;
+    --glass: #eeece5;
+  }
+}
+
+.g {
+  fill: var(--body);
+}
+
+.G {
+  fill: var(--edge);
+}
+
+.h {
+  fill: var(--shine);
+}
+
+.c {
+  fill: var(--leaf);
+}
+
+.C {
+  fill: var(--leaf-shade);
+}
+
+.D {
+  fill: var(--leaf-edge);
+}
+
+.r {
+  fill: var(--cheek);
+}
+
+.k {
+  fill: var(--frame);
+}
+
+.p {
+  fill: var(--page);
+}
+
+.l {
+  fill: var(--page-line);
+}
+
+.w {
+  fill: var(--glass);
+}
+
+.b {
+  fill: var(--brown);
+}
+
+.B {
+  fill: var(--brown-edge);
+}
+
+.u {
+  fill: var(--blue);
+}
+
+.U {
+  fill: var(--blue-edge);
+}
+
+.y {
+  fill: var(--yellow);
+}

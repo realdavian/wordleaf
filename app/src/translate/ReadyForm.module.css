@@ -1,0 +1,137 @@
+.page {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  padding: 16px 40px 40px;
+}
+
+.over {
+  box-shadow: inset 0 0 0 4px var(--accent);
+}
+
+.columns {
+  width: 860px;
+  max-width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+}
+
+.files {
+  width: 230px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.links {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  max-height: 420px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.list li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 34px 8px 12px;
+}
+
+.list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.fileName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.removeOne {
+  position: absolute;
+  top: 8px;
+  right: 6px;
+  padding: 5px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink-faint);
+  line-height: 0;
+}
+
+.removeOne:hover {
+  background: var(--selected);
+  color: var(--ink);
+}
+
+.form {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form h1 {
+  overflow-wrap: anywhere;
+}
+
+.languages {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 14px;
+}
+
+.arrow {
+  padding-bottom: 7px;
+  color: var(--ink-faint);
+}
+
+.how {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.model {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.underModel {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.underModel button {
+  font-size: 12.5px;
+}
+
+.start {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}

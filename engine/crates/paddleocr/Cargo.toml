@@ -1,0 +1,29 @@
+[package]
+name = "paddleocr"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "recognise-text-paddleocr"
+path = "src/bin/recognise-text.rs"
+
+[[bin]]
+name = "find-layout-paddleocr"
+path = "src/bin/find-layout.rs"
+
+[dependencies]
+clap.workspace = true
+file-formats.workspace = true
+png.workspace = true
+rten.workspace = true
+rten-imageproc.workspace = true
+rten-tensor.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+unicode-normalization.workspace = true
+
+[lints]
+workspace = true

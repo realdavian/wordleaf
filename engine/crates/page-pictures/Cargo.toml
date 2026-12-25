@@ -1,0 +1,29 @@
+[package]
+name = "page-pictures"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+# A program that "looks at" pictures without a model, for the tests.
+[[bin]]
+name = "stand-in-picture-program"
+path = "stand-in-program/main.rs"
+test = false
+
+[dependencies]
+document-model.workspace = true
+document-steps.workspace = true
+file-formats.workspace = true
+flows.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["process", "rt", "time"] }
+
+[dev-dependencies]
+tempfile.workspace = true
+translate-file = { path = "../translate-file" }
+tokio = { workspace = true, features = ["macros", "rt", "time"] }
+
+[lints]
+workspace = true

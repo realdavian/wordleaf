@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Made by engine/fonts/make_fonts.py
+engine/fonts/originals/
+engine/fonts/files/
+
+# Made by engine/text-models/make_text_models.py
+engine/text-models/originals/
+engine/text-models/files/
