@@ -82,7 +82,7 @@ export function TranslationPage({ id, onRead, onLeave, onSettings }: Props) {
 
 /** While the pages are looked at or read, `texts` counts pages. */
 function shareOf({ texts, settled }: Translation): TextState[] {
-  return texts > 0 ? barOfShare(settled / texts, true) : [];
+  return texts > 0 ? barOfShare(settled / texts) : [];
 }
 
 /** How it stands, in a sentence. */

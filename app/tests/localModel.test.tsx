@@ -3,7 +3,6 @@ import { expect, test } from "vitest";
 
 import type { StandInCore } from "../src/core/StandInCore";
 import type { ModelDownload } from "../src/core/types";
-import { barOfShare } from "../src/translation/ProgressBar";
 import { EXAMPLE, openWindow } from "./window";
 
 const NOT_HERE: ModelDownload = {
@@ -30,7 +29,9 @@ test("without any model the first page offers to fetch one, until it is here", a
   act(() => core.changeDownload({ fetched: 420_000_000, secondsLeft: 170 }));
   const words = "420 MB of 1.5 GB, about 3 minutes left";
   expect(await (await model()).findByText(words)).toBeVisible();
-  expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuetext", words);
+  const bar = screen.getByRole("progressbar", { name: "Download" });
+  expect(bar).toHaveAttribute("aria-valuetext", words);
+  expect(bar).toHaveAttribute("aria-valuenow", "28");
   // Wherever the user goes, it is in sight.
   await user.click(screen.getByRole("button", { name: "Library" }));
   await user.click(screen.getByRole("button", { name: `${NAME} 28%` }));
@@ -71,6 +72,7 @@ test("a download is paused, goes on, and can be removed", async () => {
   await user.click(await (await model()).findByRole("button", { name: "Pause" }));
   await user.click(await (await model()).findByRole("button", { name: "Remove" }));
   expect(await (await model()).findByRole("button", { name: "Download" })).toBeVisible();
+  expect(screen.queryByRole("progressbar")).toBeNull();
   expect(core.calls).toEqual(["pause download", "download", "pause download", "discard download"]);
 });
 
@@ -97,13 +99,4 @@ test("with a provider the first page stays as it is", async () => {
   });
   expect(await screen.findByRole("button", { name: "choose a file" })).toBeVisible();
   await waitFor(() => expect(screen.queryByRole("group", { name: NAME })).toBeNull());
-});
-
-test("the bar shows how much is here and where the work is", () => {
-  const signs = (share: number, isRunning: boolean) =>
-    barOfShare(share, isRunning).map((state) => state[0]);
-  expect(signs(0.5, true).join("")).toBe(`${"d".repeat(16)}${"w".repeat(16)}`);
-  expect(barOfShare(0.5, true)[16]).toBe("working");
-  expect(barOfShare(0.5, false)[16]).toBe("waiting");
-  expect(barOfShare(1, true).every((state) => state === "done")).toBe(true);
 });

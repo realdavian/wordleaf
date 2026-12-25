@@ -4,7 +4,7 @@ import type { LocalModelState, ModelDownload } from "../core/types";
 import { Button } from "../shared/Button";
 import { Problem } from "../shared/Problem";
 import { bytes, timeLeft } from "../shared/words";
-import { barOfShare, ProgressBar } from "../translation/ProgressBar";
+import { DownloadBar } from "./DownloadBar";
 import { Row } from "./Row";
 import styles from "./SettingsPage.module.css";
 
@@ -32,31 +32,35 @@ function Fetched({ name, download }: { name: string; download: ModelDownload }) 
       name={name}
       about={isBegun ? howFar(download) : `Translates on this computer · ${bytes(size)}`}
       control={
-        isRunning ? (
-          <Button disabled={isPending} onClick={() => pause.mutate(undefined)}>
-            Pause
-          </Button>
-        ) : (
+        <>
+          {isBegun && (
+            <DownloadBar share={fetched / size} isRunning={isRunning} label={howFar(download)} />
+          )}
           <div className={styles.buttons}>
-            {isBegun && (
-              <Button
-                look="quietLink"
-                disabled={isPending}
-                onClick={() => discard.mutate(undefined)}
-              >
-                Remove
+            {isRunning ? (
+              <Button disabled={isPending} onClick={() => pause.mutate(undefined)}>
+                Pause
               </Button>
+            ) : (
+              <>
+                {isBegun && (
+                  <Button
+                    look="quietLink"
+                    disabled={isPending}
+                    onClick={() => discard.mutate(undefined)}
+                  >
+                    Remove
+                  </Button>
+                )}
+                <Button look="main" disabled={isPending} onClick={() => start.mutate(undefined)}>
+                  {isBegun ? "Continue" : "Download"}
+                </Button>
+              </>
             )}
-            <Button look="main" disabled={isPending} onClick={() => start.mutate(undefined)}>
-              {isBegun ? "Continue" : "Download"}
-            </Button>
           </div>
-        )
+        </>
       }
     >
-      {isBegun && (
-        <ProgressBar states={barOfShare(fetched / size, isRunning)} label={howFar(download)} />
-      )}
       {!isRunning && <Problem error={failed} />}
     </Row>
   );

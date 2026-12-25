@@ -36,12 +36,12 @@ export function ProgressBar({ states, label }: { states: TextState[]; label: str
   );
 }
 
-/** For work that is one piece: this much of it is done. */
-export function barOfShare(share: number, isRunning: boolean): TextState[] {
+/** As long as the parts are not known yet: this much of the work is done. */
+export function barOfShare(share: number): TextState[] {
   const done = Math.floor(share * CELLS);
   return Array.from({ length: CELLS }, (_, cell) => {
     if (cell < done) return "done";
-    return isRunning && cell === done ? "working" : "waiting";
+    return cell === done ? "working" : "waiting";
   });
 }
 

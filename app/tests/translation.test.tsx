@@ -3,6 +3,7 @@ import { expect, test } from "vitest";
 
 import type { StandInCore } from "../src/core/StandInCore";
 import type { Translation } from "../src/core/types";
+import { barOfShare } from "../src/translation/ProgressBar";
 import { EXAMPLE, FLASH, openWindow, PAPER } from "./window";
 
 /** One translation that stands as told, opened from the library. */
@@ -150,4 +151,9 @@ test("while the pages are looked at the mascot reads in the place where they wil
   });
   expect(await screen.findByRole("listitem", { name: "Page 1: waiting" })).toBeVisible();
   expect(screen.queryByTestId("mascot")).not.toBeInTheDocument();
+});
+
+test("before the parts are known, the bar shows how much of the work is done", () => {
+  expect(barOfShare(0.5).slice(15, 18)).toEqual(["done", "working", "waiting"]);
+  expect(barOfShare(1).every((state) => state === "done")).toBe(true);
 });
