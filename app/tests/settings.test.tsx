@@ -79,7 +79,7 @@ test("scans are read with what the user chooses, where there is a choice", async
   const { core, user } = await openSettings();
   const menu = await screen.findByRole("combobox", { name: "Read scans with" });
   expect(menu).toHaveValue("recognise-text");
-  await user.selectOptions(menu, "PaddleOCR (more languages)");
+  await user.selectOptions(menu, "PaddleOCR");
   await waitFor(() => expect(menu).toHaveValue("recognise-text-paddleocr"));
   expect(core.calls).toEqual(["text recogniser recognise-text-paddleocr"]);
   expect(toasts()).toBeEmptyDOMElement();
@@ -212,12 +212,12 @@ test("how the two readers of scans differ shows on hover and with the keyboard",
   expect(row.queryByRole("tooltip")).toBeNull();
 
   await user.hover(sign);
-  expect(row.getByRole("tooltip")).toHaveTextContent("Greek and Hindi");
+  expect(row.getByRole("tooltip")).toHaveTextContent("Apple Vision is faster.");
   await user.unhover(sign);
   expect(row.queryByRole("tooltip")).toBeNull();
 
   act(() => sign.focus());
-  expect(sign).toHaveAccessibleDescription(/1 second a page/);
+  expect(sign).toHaveAccessibleDescription(/PaddleOCR reads more languages/);
   await user.keyboard("{Escape}");
   expect(row.queryByRole("tooltip")).toBeNull();
 });

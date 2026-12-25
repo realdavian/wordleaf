@@ -86,8 +86,8 @@ export class StandInCore implements ICore {
     appearance: "system",
     notifications: true,
     textRecognisers: [
-      { id: "recognise-text", name: "Apple Vision (faster)" },
-      { id: "recognise-text-paddleocr", name: "PaddleOCR (more languages)" },
+      { id: "recognise-text", name: "Apple Vision" },
+      { id: "recognise-text-paddleocr", name: "PaddleOCR" },
     ],
     textRecogniser: "recognise-text",
   };

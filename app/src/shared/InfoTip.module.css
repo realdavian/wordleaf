@@ -30,10 +30,10 @@
 
 .tip {
   width: max-content;
-  max-width: 520px;
-  padding: 12px 14px;
+  max-width: 320px;
+  padding: 8px 12px;
   border: 1px solid var(--line-strong);
-  border-radius: 8px;
+  border-radius: 6px;
   background: var(--raised);
   box-shadow: 0 8px 24px var(--shadow);
   font-size: 12.5px;

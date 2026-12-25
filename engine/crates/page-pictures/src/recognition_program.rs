@@ -19,7 +19,7 @@ const UNKNOWN_LANGUAGE: i32 = 3;
 /// What is known of a program by the name of its file.
 struct About {
     name: &'static str,
-    /// With what it is better at, because the user sees them side by side.
+    /// What the user sees.
     title: &'static str,
     pages_at_once: usize,
 }
@@ -28,13 +28,13 @@ const KNOWN: [About; 2] = [
     // It asks a part of the Mac that gains little from more.
     About {
         name: "recognise-text",
-        title: "Apple Vision (faster)",
+        title: "Apple Vision",
         pages_at_once: 3,
     },
     // One page keeps every fast core busy, and takes about half a gigabyte.
     About {
         name: "recognise-text-paddleocr",
-        title: "PaddleOCR (more languages)",
+        title: "PaddleOCR",
         pages_at_once: 1,
     },
 ];
